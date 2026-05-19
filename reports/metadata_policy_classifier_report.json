@@ -1,0 +1,20 @@
+{
+  "accuracy": 0.875,
+  "eval_rows": 152,
+  "label_counts": {
+    "max-token-prediction": 200,
+    "naive": 157,
+    "prefix-aware-routing": 334,
+    "prompt-compaction": 69
+  },
+  "macro_f1": 0.8794,
+  "model": "metadata-mlp",
+  "policies": [
+    "naive",
+    "prefix-aware-routing",
+    "prompt-compaction",
+    "max-token-prediction"
+  ],
+  "raw_personal_data_used": false,
+  "train_rows": 608
+}

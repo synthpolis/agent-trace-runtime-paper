@@ -1,0 +1,174 @@
+{% set hero = report.hero %}
+{% set oh = report.openhands_summary %}
+{% set cls = report.classifier %}
+{% set inv = report.inventory %}
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-meta">
+        <span><i class="live-dot"></i>Live artifact</span>
+        <span class="sep"></span>
+        <span>Qwen3-4B-AWQ / Qwen3-8B-AWQ</span>
+        <span class="sep"></span>
+        <span>1 x RTX 3090 / 24 GB</span>
+        <span class="sep"></span>
+        <span>vLLM 0.21.0 / SGLang 0.5.9</span>
+      </div>
+      <h1 class="display hero-title">
+        Agent traces are <em>not chat</em>.
+      </h1>
+      <p class="hero-dek">
+        Agent inference repeatedly resends stable context, tool contracts, repo facts, failed diffs, and follow-up plans. The serving problem is no longer single-turn generation. It is <span class="italic">runtime policy control over a stream of correlated requests</span>.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-arrow" type="button" hx-get="/partials/results" hx-target="#stage" hx-swap="innerHTML show:window:top">See the result</button>
+        <button class="btn btn-arrow" type="button" hx-get="/partials/router" hx-target="#stage" hx-swap="innerHTML show:window:top">Try the router</button>
+        <button class="btn btn-ghost btn-arrow" type="button" hx-get="/partials/paper" hx-target="#stage" hx-swap="innerHTML show:window:top">Read the paper</button>
+      </div>
+    </div>
+
+    <div class="hero-viz" id="hero-viz" data-naive-ms="644.17" data-shared-ms="197.58" data-tokens="48">
+      <div class="hero-viz-head">
+        <span>Public SWE-bench Verified / Qwen3-4B / vLLM</span>
+        <span class="scrubber">
+          <span id="hero-viz-clock">00.00s</span>
+        </span>
+      </div>
+
+      <div class="hero-viz-track">
+        <div class="track-label">
+          <span class="name"><i class="track-tag naive"></i>Naive serving</span>
+          <span class="ms" id="hero-naive-ms">0 ms</span>
+        </div>
+        <div class="token-strip" id="hero-track-naive" data-track="naive"></div>
+      </div>
+
+      <div class="hero-viz-track">
+        <div class="track-label">
+          <span class="name"><i class="track-tag cached"></i>Prefix-shared serving</span>
+          <span class="ms" id="hero-shared-ms">0 ms</span>
+        </div>
+        <div class="token-strip" id="hero-track-cached" data-track="cached"></div>
+      </div>
+
+      <div class="viz-caption">
+        Both tracks process the same SWE-bench prompt. The cached path reuses the stable preamble across requests in the run, so its prefill collapses. Average latency drop measured on 20 public tasks: <span class="gain">{{ hero.improvement|pct }}</span> at p95 too.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="kpi-strip" aria-label="Headline measurements">
+  <div class="kpi">
+    <div class="kpi-value">{{ hero.improvement|pct }}</div>
+    <div class="kpi-label">Avg latency cut (vLLM)</div>
+    <div class="kpi-trend">{{ hero.unique_avg|ms }} -&gt; {{ hero.shared_avg|ms }}</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-value">86.38<span class="small">%</span></div>
+    <div class="kpi-label">Avg latency cut (SGLang)</div>
+    <div class="kpi-trend">same public task family</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-value">{{ oh.avg_turn_count|num }}<span class="small">turns</span></div>
+    <div class="kpi-label">Public OpenHands trajectory</div>
+    <div class="kpi-trend">{{ oh.avg_trajectory_tokens_est|num }} tokens avg</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-value">{{ cls.accuracy|pct(true) }}</div>
+    <div class="kpi-label">Metadata router accuracy</div>
+    <div class="kpi-trend">macro-F1 {{ cls.macro_f1|num(3) }}</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="two-col">
+      <div>
+        <p class="eyebrow">Central claim</p>
+        <h2>The bottleneck moves before the model does.</h2>
+      </div>
+      <div class="body">
+        <p>Chat serving thinks in <em class="italic">isolated requests</em>. Agent serving accumulates state &mdash; system context, tool schemas, repo facts, diffs, error logs, follow-up edits. The serving layer can act on that shape before changing the model.</p>
+        <p>The numbers below are not a model improvement. They are runtime policy improvements <em class="italic">on top of</em> the same Qwen3 weights, on a single rented RTX 3090.</p>
+      </div>
+    </div>
+
+    <div class="explainer">
+      <div class="explainer-cell">
+        <span class="step">Step 01 / Observe</span>
+        <h4>The trace, not the request.</h4>
+        <p>Every agent run is a stream of correlated requests with a long stable preamble. Naive serving prefills the preamble every turn.</p>
+      </div>
+      <div class="explainer-cell">
+        <span class="step">Step 02 / Decide</span>
+        <h4>Pick a policy per trace.</h4>
+        <p>Cacheable spans, prefix-reuse keys, compaction, max-token prediction, isolation. Six candidate policies are evaluated against each replayed trace.</p>
+      </div>
+      <div class="explainer-cell">
+        <span class="step">Step 03 / Route</span>
+        <h4>Tiny model, real decisions.</h4>
+        <p>A 5K-parameter metadata MLP achieves 87.5% held-out accuracy without ever touching private content.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="section-head row">
+      <div>
+        <p class="eyebrow">Replay surface</p>
+        <h2>Which workloads benefit most?</h2>
+      </div>
+      <button class="btn btn-arrow" type="button" hx-get="/partials/traces" hx-target="#stage" hx-swap="innerHTML show:window:top">Open the explorer</button>
+    </div>
+
+    <div class="workload-grid" id="workload-grid">
+      {% set max_gain = (workloads | map(attribute='avg_gain') | max) or 1 %}
+      {% for row in workloads %}
+        <div class="workload-cell">
+          <span class="name">{{ row.name }}</span>
+          <span class="gain">{{ row.avg_gain|pct }}</span>
+          <span class="meta">{{ row.count|num }} traces / {{ row.avg_prompt|num }} avg tokens / best: {{ row.top_policy }}</span>
+          <div class="barlet"><div class="barlet-fill" data-pct="{{ (row.avg_gain / max_gain * 100) | round(1) }}"></div></div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="two-col-flip">
+      <div>
+        <div class="appendix-inventory">
+          <div class="appendix-inv-cell">
+            <div class="v">{{ inv.synthetic_traces|num }}</div>
+            <div class="l">Generated traces</div>
+          </div>
+          <div class="appendix-inv-cell">
+            <div class="v">{{ inv.policy_rows|num }}</div>
+            <div class="l">Policy SFT rows (public)</div>
+          </div>
+          <div class="appendix-inv-cell">
+            <div class="v">{{ inv.openhands_rows|num }}</div>
+            <div class="l">OpenHands trajectories</div>
+          </div>
+          <div class="appendix-inv-cell">
+            <div class="v">{{ inv.reports|num }}</div>
+            <div class="l">JSON reports</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">Data discipline</p>
+        <h2>Public + generated only.</h2>
+        <div class="body" style="margin-top: 18px;">
+          <p>No private command-center content. The synthetic traces are generated app/change examples. SWE-bench and OpenHands trajectories are public benchmark data. The trace proxy is designed to store metadata only &mdash; hashes, token counts, timings, routing decisions, and outcomes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

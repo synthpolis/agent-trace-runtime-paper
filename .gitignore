@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.venv/
+.env
+.env.*
+.DS_Store
+*.log
+
+# build outputs
+web/node_modules/
+web/dist/
+web/src/data/generated/
+
+# editor
+.vscode/
+.idea/
+
+# adapter weights — regenerate from training scripts
+models/*/adapter_model.safetensors
+models/*/pytorch_model.bin
+
+# vercel local link
+.vercel/

@@ -1,0 +1,224 @@
+{
+  "model": "Qwen/Qwen3-8B-AWQ",
+  "raw_personal_data_used": false,
+  "rows": [
+    {
+      "app": "astropy/astropy",
+      "change": "Modeling's `separability_matrix` does not compute separability correctly for nested CompoundModels\nConsider the following model:\r\n\r\n```python\r\nfrom astropy.modeling import models as m\r\nfrom astropy.modeling.separable imp",
+      "completion_tokens": 15,
+      "idx": 0,
+      "latency_ms": 1149.85,
+      "mode": "unique-prefix",
+      "tokens_per_s": 13.05,
+      "trace_id": null
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "TimeSeries: misleading exception when required column check fails.\n<!-- This comments are hidden when you submit the issue,\r\nso you do not need to remove them! -->\r\n\r\n<!-- Please be sure to check out our contributing gui",
+      "completion_tokens": 15,
+      "idx": 1,
+      "latency_ms": 861.27,
+      "mode": "unique-prefix",
+      "tokens_per_s": 17.42,
+      "trace_id": null
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Consider removing auto-transform of structured column into NdarrayMixin\n<!-- This comments are hidden when you submit the issue,\r\nso you do not need to remove them! -->\r\n\r\n<!-- Please be sure to check out our contributin",
+      "completion_tokens": 15,
+      "idx": 2,
+      "latency_ms": 895.52,
+      "mode": "unique-prefix",
+      "tokens_per_s": 16.75,
+      "trace_id": null
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "A direct approach to ITRS to Observed transformations that stays within the ITRS.\n<!-- This comments are hidden when you submit the issue,\r\nso you do not need to remove them! -->\r\n\r\n<!-- Please be sure to check out our c",
+      "completion_tokens": 15,
+      "idx": 3,
+      "latency_ms": 867.4,
+      "mode": "unique-prefix",
+      "tokens_per_s": 17.29,
+      "trace_id": null
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "ASCII table output to HTML does not support supplied \"formats\"\n<!-- This comments are hidden when you submit the issue,\r\nso you do not need to remove them! -->\r\n\r\n<!-- Please be sure to check out our contributing guideli",
+      "completion_tokens": 15,
+      "idx": 4,
+      "latency_ms": 913.09,
+      "mode": "unique-prefix",
+      "tokens_per_s": 16.43,
+      "trace_id": null
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Inconsistent behavior of `world_to_pixel` in `SlicedLowLevelWCS` \n<!-- This comments are hidden when you submit the issue,\r\nso you do not need to remove them! -->\r\n\r\n<!-- Please be sure to check out our contributing guid",
+      "completion_tokens": 15,
+      "idx": 5,
+      "latency_ms": 899.73,
+      "mode": "unique-prefix",
+      "tokens_per_s": 16.67,
+      "trace_id": null
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Should `Quantity.__array_ufunc__()` return `NotImplemented` instead of raising `ValueError` if the inputs are incompatible?\n### Description\r\nI'm trying to implement a duck type of `astropy.units.Quantity`. If you are int",
+      "completion_tokens": 15,
+      "idx": 6,
+      "latency_ms": 891.18,
+      "mode": "unique-prefix",
+      "tokens_per_s": 16.83,
+      "trace_id": null
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Subclassed SkyCoord gives misleading attribute access message\nI'm trying to subclass `SkyCoord`, and add some custom properties. This all seems to be working fine, but when I have a custom property (`prop` below) that tr",
+      "completion_tokens": 15,
+      "idx": 7,
+      "latency_ms": 863.68,
+      "mode": "unique-prefix",
+      "tokens_per_s": 17.37,
+      "trace_id": null
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Please support header rows in RestructuredText output\n### Description\r\n\r\nIt would be great if the following would work:\r\n\r\n```Python\r\n>>> from astropy.table import QTable\r\n>>> import astropy.units as u\r\n>>> import sys\r\n>",
+      "completion_tokens": 15,
+      "idx": 8,
+      "latency_ms": 1131.92,
+      "mode": "unique-prefix",
+      "tokens_per_s": 13.25,
+      "trace_id": null
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "IndexError: tuple index out of range in identify_format (io.registry)\n<!-- This comments are hidden when you submit the issue,\r\nso you do not need to remove them! -->\r\n\r\n<!-- Please be sure to check out our contributing ",
+      "completion_tokens": 15,
+      "idx": 9,
+      "latency_ms": 983.01,
+      "mode": "unique-prefix",
+      "tokens_per_s": 15.26,
+      "trace_id": null
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Modeling's `separability_matrix` does not compute separability correctly for nested CompoundModels\nConsider the following model:\r\n\r\n```python\r\nfrom astropy.modeling import models as m\r\nfrom astropy.modeling.separable imp",
+      "completion_tokens": 15,
+      "idx": 10,
+      "latency_ms": 152.66,
+      "mode": "shared-prefix",
+      "tokens_per_s": 98.26,
+      "trace_id": null
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "TimeSeries: misleading exception when required column check fails.\n<!-- This comments are hidden when you submit the issue,\r\nso you do not need to remove them! -->\r\n\r\n<!-- Please be sure to check out our contributing gui",
+      "completion_tokens": 16,
+      "idx": 11,
+      "latency_ms": 205.64,
+      "mode": "shared-prefix",
+      "tokens_per_s": 77.81,
+      "trace_id": null
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Consider removing auto-transform of structured column into NdarrayMixin\n<!-- This comments are hidden when you submit the issue,\r\nso you do not need to remove them! -->\r\n\r\n<!-- Please be sure to check out our contributin",
+      "completion_tokens": 15,
+      "idx": 12,
+      "latency_ms": 202.04,
+      "mode": "shared-prefix",
+      "tokens_per_s": 74.24,
+      "trace_id": null
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "A direct approach to ITRS to Observed transformations that stays within the ITRS.\n<!-- This comments are hidden when you submit the issue,\r\nso you do not need to remove them! -->\r\n\r\n<!-- Please be sure to check out our c",
+      "completion_tokens": 15,
+      "idx": 13,
+      "latency_ms": 197.9,
+      "mode": "shared-prefix",
+      "tokens_per_s": 75.8,
+      "trace_id": null
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "ASCII table output to HTML does not support supplied \"formats\"\n<!-- This comments are hidden when you submit the issue,\r\nso you do not need to remove them! -->\r\n\r\n<!-- Please be sure to check out our contributing guideli",
+      "completion_tokens": 16,
+      "idx": 14,
+      "latency_ms": 208.59,
+      "mode": "shared-prefix",
+      "tokens_per_s": 76.71,
+      "trace_id": null
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Inconsistent behavior of `world_to_pixel` in `SlicedLowLevelWCS` \n<!-- This comments are hidden when you submit the issue,\r\nso you do not need to remove them! -->\r\n\r\n<!-- Please be sure to check out our contributing guid",
+      "completion_tokens": 15,
+      "idx": 15,
+      "latency_ms": 200.09,
+      "mode": "shared-prefix",
+      "tokens_per_s": 74.97,
+      "trace_id": null
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Should `Quantity.__array_ufunc__()` return `NotImplemented` instead of raising `ValueError` if the inputs are incompatible?\n### Description\r\nI'm trying to implement a duck type of `astropy.units.Quantity`. If you are int",
+      "completion_tokens": 15,
+      "idx": 16,
+      "latency_ms": 198.35,
+      "mode": "shared-prefix",
+      "tokens_per_s": 75.62,
+      "trace_id": null
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Subclassed SkyCoord gives misleading attribute access message\nI'm trying to subclass `SkyCoord`, and add some custom properties. This all seems to be working fine, but when I have a custom property (`prop` below) that tr",
+      "completion_tokens": 15,
+      "idx": 17,
+      "latency_ms": 197.19,
+      "mode": "shared-prefix",
+      "tokens_per_s": 76.07,
+      "trace_id": null
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Please support header rows in RestructuredText output\n### Description\r\n\r\nIt would be great if the following would work:\r\n\r\n```Python\r\n>>> from astropy.table import QTable\r\n>>> import astropy.units as u\r\n>>> import sys\r\n>",
+      "completion_tokens": 15,
+      "idx": 18,
+      "latency_ms": 220.15,
+      "mode": "shared-prefix",
+      "tokens_per_s": 68.13,
+      "trace_id": null
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "IndexError: tuple index out of range in identify_format (io.registry)\n<!-- This comments are hidden when you submit the issue,\r\nso you do not need to remove them! -->\r\n\r\n<!-- Please be sure to check out our contributing ",
+      "completion_tokens": 15,
+      "idx": 19,
+      "latency_ms": 208.28,
+      "mode": "shared-prefix",
+      "tokens_per_s": 72.02,
+      "trace_id": null
+    }
+  ],
+  "summary": {
+    "shared-prefix": {
+      "avg_completion_tokens": 15.2,
+      "avg_latency_ms": 199.09,
+      "avg_tokens_per_s": 76.96,
+      "count": 10,
+      "p95_latency_ms": 208.59
+    },
+    "shared_prefix_improvement_pct": 78.95,
+    "unique-prefix": {
+      "avg_completion_tokens": 15,
+      "avg_latency_ms": 945.66,
+      "avg_tokens_per_s": 16.03,
+      "count": 10,
+      "p95_latency_ms": 1131.92
+    }
+  },
+  "title": "Live RTX 3090 vLLM Prefix Benchmark"
+}

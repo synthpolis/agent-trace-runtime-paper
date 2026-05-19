@@ -1,0 +1,30 @@
+<div class="router-output">
+  <div class="router-verdict">
+    <div>
+      <div class="verdict-label">Best policy / verdict</div>
+      <div class="verdict-policy">{{ scenario.best.policy }}</div>
+      <div class="verdict-class">trace class <strong>{{ scenario.trace_class }}</strong> &middot; baseline {{ scenario.baseline.latency_ms|ms }} &middot; selected {{ scenario.best.latency_ms|ms }}</div>
+    </div>
+    <div class="verdict-gain">
+      <div class="v">{{ scenario.gain|pct }}</div>
+      <div class="l">latency cut vs naive</div>
+    </div>
+  </div>
+
+  <div class="detail-policies">
+    {% for row in scenario.results %}
+      <div class="policy-row {% if row.policy == scenario.best.policy %}is-best{% endif %}">
+        <span class="name">{{ row.policy }}</span>
+        <div class="track">
+          <div class="track-fill" style="width: {{ (row.latency_ms / scenario.max_latency * 100) if scenario.max_latency else 0 }}%"></div>
+        </div>
+        <span class="ms">{{ row.latency_ms|num }} ms</span>
+        <span class="ttft">ttft {{ row.ttft_ms|num }}</span>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="callout {% if scenario.gain < 5 %}callout-amber{% endif %}">
+    <strong>Why this policy?</strong> {{ scenario.best.notes }}.
+  </div>
+</div>

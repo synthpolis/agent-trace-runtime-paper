@@ -1,0 +1,13 @@
+<div class="paper-body">
+  <div>
+    <h2>{{ section.title }}</h2>
+  </div>
+  <div>
+    <p class="lede" style="margin-bottom: 32px;">{{ section.lede }}</p>
+    <ol class="paper-points">
+      {% for bullet in section.bullets %}
+        <li>{{ bullet }}</li>
+      {% endfor %}
+    </ol>
+  </div>
+</div>

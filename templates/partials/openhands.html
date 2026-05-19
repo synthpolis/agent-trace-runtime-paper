@@ -1,0 +1,43 @@
+<section class="section section-hero">
+  <div class="section-inner" style="padding-top: 0;">
+    <p class="eyebrow">Section 05 / Agent shapes</p>
+    <h1 class="display" style="margin-top: 18px;">Public agent trajectories are <em class="italic">long</em>.</h1>
+    <p class="lede" style="margin-top: 28px;">
+      The OpenHands / SWE-Hero sample is the sanity check that the central claim holds outside this artifact. Real coding-agent runs accumulate a lot of state across a lot of turns. Sort and filter to inspect them.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <form
+      class="explorer-filters"
+      style="position: static; display: grid; grid-template-columns: repeat(2, minmax(220px, 1fr)); gap: 22px; margin-bottom: 28px;"
+      hx-get="/partials/openhands-results"
+      hx-target="#openhands-results"
+      hx-trigger="change"
+    >
+      <div class="filter-block" style="margin-bottom: 0;">
+        <label>Repository</label>
+        <select name="repo">
+          {% for repo in view.repos %}
+            <option value="{{ repo }}">{{ repo }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="filter-block" style="margin-bottom: 0;">
+        <label>Sort by</label>
+        <select name="sort">
+          <option value="tokens">estimated tokens</option>
+          <option value="turns">turn count</option>
+          <option value="prefill">prefill-heavy score</option>
+          <option value="patch">patch tokens</option>
+        </select>
+      </div>
+    </form>
+
+    <div id="openhands-results">
+      {% include "partials/openhands_results.html" %}
+    </div>
+  </div>
+</section>

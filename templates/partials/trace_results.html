@@ -1,0 +1,50 @@
+<div class="results-summary">
+  <div>
+    <div class="v">{{ result.count|num }}</div>
+    <div class="l">matching traces</div>
+  </div>
+  <div>
+    <div class="v phos">{{ result.avg_gain|pct }}</div>
+    <div class="l">avg best-policy gain</div>
+  </div>
+  <div>
+    <div class="v">{{ result.avg_prompt_tokens|num }}</div>
+    <div class="l">avg prompt tokens</div>
+  </div>
+  <div>
+    <div class="v">{{ result.shown|num }}</div>
+    <div class="l">shown below</div>
+  </div>
+</div>
+
+<div class="trace-table">
+  <div class="trace-head">
+    <span>trace id</span>
+    <span class="workload">workload</span>
+    <span>requested change</span>
+    <span class="tokens">tokens</span>
+    <span class="tools">tools</span>
+    <span class="gain">gain</span>
+  </div>
+  {% for row in result.rows %}
+    <div
+      class="trace-row"
+      data-trace-id="{{ row.trace_id }}"
+      hx-get="/partials/trace-detail/{{ row.trace_id }}"
+      hx-target="#trace-detail"
+      hx-swap="innerHTML"
+      hx-on::after-request="document.querySelectorAll('.trace-row.is-selected').forEach(r => r.classList.remove('is-selected')); this.classList.add('is-selected');"
+    >
+      <span class="id">{{ row.trace_id }}</span>
+      <span class="workload">{{ row.workload }}</span>
+      <span class="desc">{{ row.requested_change_short or row.app_description_short }}</span>
+      <span class="tokens">{{ row.prompt_tokens_est|num }}</span>
+      <span class="tools">{{ row.tool_call_count }}</span>
+      <span class="gain">{{ row.latency_gain_pct|pct }}</span>
+    </div>
+  {% else %}
+    <div class="trace-row" style="grid-template-columns: 1fr; text-align: center; color: var(--text-3);">
+      <span>No traces match that filter.</span>
+    </div>
+  {% endfor %}
+</div>

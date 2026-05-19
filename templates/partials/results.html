@@ -1,0 +1,205 @@
+{% set hero = report.hero %}
+{% set sweep = report.sweep %}
+
+<section class="section section-hero">
+  <div class="section-inner" style="padding-top: 0;">
+    <p class="eyebrow">Section 02 / Results</p>
+    <h1 class="display" style="margin-top: 18px;">The same shape, <em class="italic">measured six times</em>.</h1>
+    <p class="lede" style="margin-top: 28px;">
+      Independent serving stacks (vLLM, SGLang), independent model sizes (4B, 8B), independent task families (generated apps, public SWE-bench Verified), and a success-controlled run. All show the same shape: shared prefix collapses prefill latency.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="section-head">
+      <p class="eyebrow">Latency race / pick a benchmark</p>
+      <h2>Each bar is the average latency over the run.</h2>
+    </div>
+
+    <div class="race" id="race">
+      <div class="race-tabs" role="tablist">
+        {% for card in report.benchmarks %}
+          <button
+            class="race-tab {% if loop.index0 == 0 %}is-active{% endif %}"
+            type="button"
+            role="tab"
+            data-race
+            data-key="{{ card.key }}"
+            data-unique="{{ card.unique_avg }}"
+            data-shared="{{ card.shared_avg }}"
+            data-unique-p95="{{ card.unique_p95 }}"
+            data-shared-p95="{{ card.shared_p95 }}"
+            data-improvement="{{ card.improvement }}"
+            data-count="{{ card.count }}"
+            data-model="{{ card.model }}"
+            data-title="{{ card.title }}"
+            data-note="{{ card.note }}"
+            data-unique-tps="{{ card.unique_tps }}"
+            data-shared-tps="{{ card.shared_tps }}"
+            data-unique-success="{{ card.unique_success or '' }}"
+            data-shared-success="{{ card.shared_success or '' }}"
+          >
+            <span class="tab-title">{{ card.title }}</span>
+            <span class="tab-meta">{{ card.count }} prompts / {{ card.improvement|pct }} cut</span>
+          </button>
+        {% endfor %}
+      </div>
+
+      <div class="race-stage" id="race-stage" aria-live="polite">
+        <div class="race-head">
+          <div>
+            <h3 id="race-title">{{ hero.title }}</h3>
+            <p class="note" id="race-note">{{ hero.note }}</p>
+          </div>
+          <div class="race-improvement">
+            <div class="race-improvement-value" id="race-improvement">{{ hero.improvement|pct }}</div>
+            <div class="race-improvement-label">avg latency cut</div>
+          </div>
+        </div>
+
+        <div class="race-bar">
+          <div class="race-bar-head">
+            <span class="name"><i class="track-tag naive"></i>Unique prefix (naive)</span>
+            <span class="latency">
+              <span id="race-naive-ms">{{ hero.unique_avg|ms }}</span>
+              <span class="p95">p95 <span id="race-naive-p95">{{ hero.unique_p95|ms }}</span></span>
+            </span>
+          </div>
+          <div class="race-bar-track"><div class="race-bar-fill" id="race-fill-naive"></div></div>
+        </div>
+
+        <div class="race-bar">
+          <div class="race-bar-head">
+            <span class="name"><i class="track-tag cached"></i>Shared prefix</span>
+            <span class="latency">
+              <span id="race-shared-ms">{{ hero.shared_avg|ms }}</span>
+              <span class="p95">p95 <span id="race-shared-p95">{{ hero.shared_p95|ms }}</span></span>
+            </span>
+          </div>
+          <div class="race-bar-track"><div class="race-bar-fill cached" id="race-fill-shared"></div></div>
+        </div>
+
+        <div class="race-extras">
+          <div class="race-extra"><span class="v" id="race-count">{{ hero.count }}</span><span class="l">prompts</span></div>
+          <div class="race-extra"><span class="v" id="race-model">{{ hero.model }}</span><span class="l">model</span></div>
+          <div class="race-extra"><span class="v" id="race-tps">{{ hero.shared_tps|num(1) }}</span><span class="l">shared tokens/s</span></div>
+          <div class="race-extra"><span class="v" id="race-success">100%</span><span class="l">success rate</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="section-head">
+      <p class="eyebrow">Prefix-length sweep</p>
+      <h2>The cache advantage <em class="italic">only shows up</em> with long state.</h2>
+    </div>
+
+    <div class="sweep">
+      <div class="sweep-chart" id="sweep-chart" data-rows='{{ sweep | tojson }}'></div>
+
+      <div class="sweep-legend">
+        <span class="legend-key"><i class="legend-dot naive"></i>Unique-prefix avg latency</span>
+        <span class="legend-key"><i class="legend-dot cached"></i>Shared-prefix avg latency</span>
+        <span class="legend-key"><i class="legend-dot gap"></i>Cache wins this gap</span>
+      </div>
+
+      <div class="sweep-readout">
+        {% for row in sweep %}
+          <div class="sweep-readout-col">
+            <span class="repeat">x{{ row.context_repeat }} repeat</span>
+            <span class="gain">{{ row.shared_prefix_improvement_pct|pct }}</span>
+            <span class="ms">{{ row.unique_avg_latency_ms|ms }} -&gt; {{ row.shared_avg_latency_ms|ms }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top: 24px;">
+      <strong>Read this carefully.</strong> Short prompts do not justify elaborate runtime policy. A single-repeat context shows only 5.32% improvement, basically noise. By the time the same context has been seen sixteen times, naive serving is 26.9% slower. <em class="italic">Agent workloads are only interesting because state accumulates.</em>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="section-head">
+      <p class="eyebrow">Replay surface / 6 policies x 720 traces</p>
+      <h2>Policy cards: where each strategy actually wins.</h2>
+    </div>
+
+    <div class="policy-gallery">
+      {% set policies = report.policy_summary %}
+      {% set best_policy = (policies.items() | sort(attribute='1.avg_latency_ms') | first)[0] %}
+      {% set max_latency = (policies.values() | map(attribute='avg_latency_ms') | max) %}
+      {% for name, p in policies.items() %}
+        <div class="policy-card {% if name == best_policy %}is-best{% endif %}">
+          <span class="name">{{ name }}</span>
+          <div class="latency">{{ p.avg_latency_ms|num }}<span class="unit">ms</span></div>
+          <div class="meta">
+            <span class="ttft">ttft {{ p.avg_ttft_ms|num }} ms</span>
+            <span>cache hit {{ p.cache_hit_rate|pct(true) }}</span>
+            <span>${{ p.cost_per_1k_tasks_usd }} / 1k tasks</span>
+            <span>p95 {{ p.p95_latency_ms|num }} ms</span>
+          </div>
+          <div class="bar-mini"><div class="bar-mini-fill" data-pct="{{ (p.avg_latency_ms / max_latency * 100) | round(1) }}"></div></div>
+          <div class="note">{{ {
+            'naive': 'Process every token, every turn. The baseline.',
+            'exact-prefix-cache': 'Reuse compute when the prefix hash is in cache. Conservative.',
+            'prefix-aware-routing': 'Route prefix-warm requests to a warm worker. Best for repeated state.',
+            'prompt-compaction': 'Structured shrink of long prose before prefill. Best for long context.',
+            'max-token-prediction': 'Trim padded decode budgets. Best for tool-loops and balanced traces.',
+            'policy-model': 'Switch strategy per trace shape. Beats every single-policy baseline.'
+          }[name] }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="section-head">
+      <p class="eyebrow">Model lab</p>
+      <h2>What worked, <em class="italic">what didn't</em>, and what shipped.</h2>
+    </div>
+
+    <div class="appendix-grid">
+      {% for m in models %}
+        <div class="appendix-table">
+          <h3>{{ m.name }}</h3>
+          <div style="padding: 22px;">
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px;">
+              {% if m.before is not none %}
+                <div>
+                  <div style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); margin-bottom: 4px;">Before</div>
+                  <div style="font-family: var(--font-display); font-size: 24px; color: var(--text);">{{ m.before|pct(true) }}</div>
+                </div>
+              {% endif %}
+              {% if m.after is not none %}
+                <div>
+                  <div style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); margin-bottom: 4px;">After</div>
+                  <div style="font-family: var(--font-display); font-size: 24px; color: var(--phos);">{{ m.after|pct(true) }}</div>
+                </div>
+              {% endif %}
+              {% if m.macro_f1 %}
+                <div>
+                  <div style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); margin-bottom: 4px;">Macro-F1</div>
+                  <div style="font-family: var(--font-display); font-size: 24px; color: var(--text);">{{ m.macro_f1|num(3) }}</div>
+                </div>
+              {% endif %}
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-3); margin-bottom: 12px; letter-spacing: 0.04em;">
+              {{ m.rows }} &middot; <span style="color: {% if m.status == 'practical router' %}var(--phos){% elif m.status == 'negative result' %}var(--rose){% else %}var(--amber){% endif %};">{{ m.status }}</span>
+            </div>
+            <div style="font-size: 13px; color: var(--text-1); line-height: 1.55;">{{ m.note }}</div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,80 @@
+<section class="section section-hero">
+  <div class="section-inner" style="padding-top: 0;">
+    <p class="eyebrow">Section 04 / Trace explorer</p>
+    <h1 class="display" style="margin-top: 18px;">720 traces. <em class="italic">Each one replayed six ways.</em></h1>
+    <p class="lede" style="margin-top: 28px;">
+      Filter by workload, trace class, outcome, or prompt size. Click any row to see the full policy race for that trace. No raw private content is present in this dataset; every row is metadata only.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="explorer-grid">
+      <form
+        class="explorer-filters"
+        hx-get="/partials/trace-results"
+        hx-target="#trace-results"
+        hx-trigger="input changed delay:200ms, change"
+      >
+        <div class="filter-block">
+          <label>Search</label>
+          <input type="search" name="q" placeholder="trace id, app, change..." autocomplete="off" />
+        </div>
+
+        <div class="filter-block">
+          <label>Workload</label>
+          <select name="workload">
+            <option value="all">all workloads</option>
+            {% for workload in filters.workloads %}
+              <option value="{{ workload }}">{{ workload }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="filter-block">
+          <label>Trace class</label>
+          <select name="trace_class">
+            <option value="all">all classes</option>
+            {% for trace_class in filters.classes %}
+              <option value="{{ trace_class }}">{{ trace_class }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="filter-block">
+          <label>Outcome</label>
+          <div class="chip-group">
+            <label class="chip"><input type="radio" name="outcome" value="all" checked hidden /><span>all</span></label>
+            <label class="chip"><input type="radio" name="outcome" value="success" hidden /><span>success</span></label>
+            <label class="chip"><input type="radio" name="outcome" value="failure" hidden /><span>failure</span></label>
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <label>Min prompt tokens</label>
+          <input type="number" name="min_prompt_tokens" min="0" step="500" value="0" />
+        </div>
+
+        <div class="filter-block">
+          <label>Sort by</label>
+          <select name="sort">
+            {% for key, label in filters.sorts %}
+              <option value="{{ key }}">{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </form>
+
+      <div class="explorer-results">
+        <div id="trace-results">
+          {% include "partials/trace_results.html" %}
+        </div>
+
+        <div id="trace-detail" class="trace-detail-host">
+          <div class="empty">Select a trace to see its policy replay.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

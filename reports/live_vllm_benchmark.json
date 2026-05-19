@@ -1,0 +1,984 @@
+{
+  "model": "Qwen/Qwen3-4B-AWQ",
+  "raw_personal_data_used": false,
+  "rows": [
+    {
+      "app": "repo-map",
+      "change": "cache stable project instructions between turns",
+      "completion_tokens": 64,
+      "idx": 0,
+      "latency_ms": 405.56,
+      "mode": "unique-prefix",
+      "tokens_per_s": 157.81,
+      "trace_id": "aa22227a97e544c29662edc0013c6eb2"
+    },
+    {
+      "app": "repo-map",
+      "change": "predict maximum answer length before generation",
+      "completion_tokens": 69,
+      "idx": 1,
+      "latency_ms": 424.25,
+      "mode": "unique-prefix",
+      "tokens_per_s": 162.64,
+      "trace_id": "f8908ec2dc194e39add012fdbaea1d4c"
+    },
+    {
+      "app": "repo-map",
+      "change": "isolate long prefill requests from short edit requests",
+      "completion_tokens": 39,
+      "idx": 2,
+      "latency_ms": 303.39,
+      "mode": "unique-prefix",
+      "tokens_per_s": 128.55,
+      "trace_id": "d6c2caf6a260466a988c714c32d9dc2d"
+    },
+    {
+      "app": "repo-map",
+      "change": "strip repeated tool observations while preserving IDs and error lines",
+      "completion_tokens": 93,
+      "idx": 3,
+      "latency_ms": 530.32,
+      "mode": "unique-prefix",
+      "tokens_per_s": 175.37,
+      "trace_id": "aa19216b4a6049b3b038665418a284e5"
+    },
+    {
+      "app": "repo-map",
+      "change": "reuse identical repository summaries across follow-up edits",
+      "completion_tokens": 63,
+      "idx": 4,
+      "latency_ms": 397.7,
+      "mode": "unique-prefix",
+      "tokens_per_s": 158.41,
+      "trace_id": "27eeb6eebbbb4ab0bfc68c945738c224"
+    },
+    {
+      "app": "repo-map",
+      "change": "route requests with the same prefix to the same warm worker",
+      "completion_tokens": 60,
+      "idx": 5,
+      "latency_ms": 386.08,
+      "mode": "unique-prefix",
+      "tokens_per_s": 155.41,
+      "trace_id": "59f05647871f4536982c9b572320de5e"
+    },
+    {
+      "app": "issue-triage",
+      "change": "cache stable project instructions between turns",
+      "completion_tokens": 68,
+      "idx": 6,
+      "latency_ms": 432.5,
+      "mode": "unique-prefix",
+      "tokens_per_s": 157.22,
+      "trace_id": "ed37759112af4e5e81fc9d54f75e3120"
+    },
+    {
+      "app": "issue-triage",
+      "change": "predict maximum answer length before generation",
+      "completion_tokens": 61,
+      "idx": 7,
+      "latency_ms": 387.4,
+      "mode": "unique-prefix",
+      "tokens_per_s": 157.46,
+      "trace_id": "e2ff709510cb40a08cffec340f13a0f8"
+    },
+    {
+      "app": "issue-triage",
+      "change": "isolate long prefill requests from short edit requests",
+      "completion_tokens": 42,
+      "idx": 8,
+      "latency_ms": 297.69,
+      "mode": "unique-prefix",
+      "tokens_per_s": 141.09,
+      "trace_id": "5767d1fae795484fbbd57fcaa7e85cc5"
+    },
+    {
+      "app": "issue-triage",
+      "change": "strip repeated tool observations while preserving IDs and error lines",
+      "completion_tokens": 58,
+      "idx": 9,
+      "latency_ms": 387.33,
+      "mode": "unique-prefix",
+      "tokens_per_s": 149.74,
+      "trace_id": "d81db5baf8bc416982d0d9825b5a13a3"
+    },
+    {
+      "app": "issue-triage",
+      "change": "reuse identical repository summaries across follow-up edits",
+      "completion_tokens": 63,
+      "idx": 10,
+      "latency_ms": 509.44,
+      "mode": "unique-prefix",
+      "tokens_per_s": 123.66,
+      "trace_id": "00f6f386860345a4a8a3b9c704e08601"
+    },
+    {
+      "app": "issue-triage",
+      "change": "route requests with the same prefix to the same warm worker",
+      "completion_tokens": 67,
+      "idx": 11,
+      "latency_ms": 414.59,
+      "mode": "unique-prefix",
+      "tokens_per_s": 161.61,
+      "trace_id": "bd6acac05f304116a779126ec5bc77f6"
+    },
+    {
+      "app": "release-runner",
+      "change": "cache stable project instructions between turns",
+      "completion_tokens": 74,
+      "idx": 12,
+      "latency_ms": 458.44,
+      "mode": "unique-prefix",
+      "tokens_per_s": 161.42,
+      "trace_id": "fea0b040c90645c28db1a165c957c61a"
+    },
+    {
+      "app": "release-runner",
+      "change": "predict maximum answer length before generation",
+      "completion_tokens": 67,
+      "idx": 13,
+      "latency_ms": 413.97,
+      "mode": "unique-prefix",
+      "tokens_per_s": 161.85,
+      "trace_id": "2b2665deec154871ade55dbb9d151a5b"
+    },
+    {
+      "app": "release-runner",
+      "change": "isolate long prefill requests from short edit requests",
+      "completion_tokens": 43,
+      "idx": 14,
+      "latency_ms": 302.75,
+      "mode": "unique-prefix",
+      "tokens_per_s": 142.03,
+      "trace_id": "d7f4932f7f6549ed9332ebf71a46e48b"
+    },
+    {
+      "app": "release-runner",
+      "change": "strip repeated tool observations while preserving IDs and error lines",
+      "completion_tokens": 65,
+      "idx": 15,
+      "latency_ms": 401.08,
+      "mode": "unique-prefix",
+      "tokens_per_s": 162.06,
+      "trace_id": "c2ab0e157c53473cb80696d3500c472b"
+    },
+    {
+      "app": "release-runner",
+      "change": "reuse identical repository summaries across follow-up edits",
+      "completion_tokens": 65,
+      "idx": 16,
+      "latency_ms": 403.2,
+      "mode": "unique-prefix",
+      "tokens_per_s": 161.21,
+      "trace_id": "982a858de9b64586b736423e5d57f9b9"
+    },
+    {
+      "app": "release-runner",
+      "change": "route requests with the same prefix to the same warm worker",
+      "completion_tokens": 78,
+      "idx": 17,
+      "latency_ms": 466.87,
+      "mode": "unique-prefix",
+      "tokens_per_s": 167.07,
+      "trace_id": "490f0759aaab44deaf3570bff29a66ca"
+    },
+    {
+      "app": "invoice-audit",
+      "change": "cache stable project instructions between turns",
+      "completion_tokens": 48,
+      "idx": 18,
+      "latency_ms": 335.71,
+      "mode": "unique-prefix",
+      "tokens_per_s": 142.98,
+      "trace_id": "c313621094104f97b5bc7a05c66ab476"
+    },
+    {
+      "app": "invoice-audit",
+      "change": "predict maximum answer length before generation",
+      "completion_tokens": 64,
+      "idx": 19,
+      "latency_ms": 409.34,
+      "mode": "unique-prefix",
+      "tokens_per_s": 156.35,
+      "trace_id": "fa6018df3e744414950225b613819c46"
+    },
+    {
+      "app": "invoice-audit",
+      "change": "isolate long prefill requests from short edit requests",
+      "completion_tokens": 47,
+      "idx": 20,
+      "latency_ms": 320.58,
+      "mode": "unique-prefix",
+      "tokens_per_s": 146.61,
+      "trace_id": "38458188505f464890c458f4629f1a5e"
+    },
+    {
+      "app": "invoice-audit",
+      "change": "strip repeated tool observations while preserving IDs and error lines",
+      "completion_tokens": 62,
+      "idx": 21,
+      "latency_ms": 387.82,
+      "mode": "unique-prefix",
+      "tokens_per_s": 159.87,
+      "trace_id": "fa943728d2da4f08809a0a3cde230c81"
+    },
+    {
+      "app": "invoice-audit",
+      "change": "reuse identical repository summaries across follow-up edits",
+      "completion_tokens": 63,
+      "idx": 22,
+      "latency_ms": 396.41,
+      "mode": "unique-prefix",
+      "tokens_per_s": 158.93,
+      "trace_id": "38bade18e7cd4aa59f6c2ebad0ecf2d3"
+    },
+    {
+      "app": "invoice-audit",
+      "change": "route requests with the same prefix to the same warm worker",
+      "completion_tokens": 64,
+      "idx": 23,
+      "latency_ms": 404.07,
+      "mode": "unique-prefix",
+      "tokens_per_s": 158.39,
+      "trace_id": "c6c5dc66cee640e9a5b1e0633972ca46"
+    },
+    {
+      "app": "repo-map",
+      "change": "cache stable project instructions between turns",
+      "completion_tokens": 59,
+      "idx": 24,
+      "latency_ms": 375.3,
+      "mode": "unique-prefix",
+      "tokens_per_s": 157.21,
+      "trace_id": "aa6e2026bff24e13ac291a1d0630a089"
+    },
+    {
+      "app": "repo-map",
+      "change": "predict maximum answer length before generation",
+      "completion_tokens": 69,
+      "idx": 25,
+      "latency_ms": 420.83,
+      "mode": "unique-prefix",
+      "tokens_per_s": 163.96,
+      "trace_id": "6be644080d1b4ad986f8af53120b8fb7"
+    },
+    {
+      "app": "repo-map",
+      "change": "isolate long prefill requests from short edit requests",
+      "completion_tokens": 39,
+      "idx": 26,
+      "latency_ms": 282.34,
+      "mode": "unique-prefix",
+      "tokens_per_s": 138.13,
+      "trace_id": "1e0e508d6cbc42328531e40df7d28c8e"
+    },
+    {
+      "app": "repo-map",
+      "change": "strip repeated tool observations while preserving IDs and error lines",
+      "completion_tokens": 105,
+      "idx": 27,
+      "latency_ms": 593.12,
+      "mode": "unique-prefix",
+      "tokens_per_s": 177.03,
+      "trace_id": "bbabee8a7ab4482a8c93a29e4b16c751"
+    },
+    {
+      "app": "repo-map",
+      "change": "reuse identical repository summaries across follow-up edits",
+      "completion_tokens": 65,
+      "idx": 28,
+      "latency_ms": 403.21,
+      "mode": "unique-prefix",
+      "tokens_per_s": 161.21,
+      "trace_id": "4a899a0eb65f4a668b0084f47e3f27c3"
+    },
+    {
+      "app": "repo-map",
+      "change": "route requests with the same prefix to the same warm worker",
+      "completion_tokens": 67,
+      "idx": 29,
+      "latency_ms": 427.96,
+      "mode": "unique-prefix",
+      "tokens_per_s": 156.56,
+      "trace_id": "4fd4a6234790476a9ff88e322d1775a1"
+    },
+    {
+      "app": "issue-triage",
+      "change": "cache stable project instructions between turns",
+      "completion_tokens": 68,
+      "idx": 30,
+      "latency_ms": 426.19,
+      "mode": "unique-prefix",
+      "tokens_per_s": 159.55,
+      "trace_id": "a75b75d0de024a86b00e907e04617ae0"
+    },
+    {
+      "app": "issue-triage",
+      "change": "predict maximum answer length before generation",
+      "completion_tokens": 83,
+      "idx": 31,
+      "latency_ms": 490.21,
+      "mode": "unique-prefix",
+      "tokens_per_s": 169.32,
+      "trace_id": "64e3cddbecb14bed8975cf63060febaf"
+    },
+    {
+      "app": "issue-triage",
+      "change": "isolate long prefill requests from short edit requests",
+      "completion_tokens": 42,
+      "idx": 32,
+      "latency_ms": 299.62,
+      "mode": "unique-prefix",
+      "tokens_per_s": 140.18,
+      "trace_id": "6774e98c5e244be5ae45f1f6c63ad760"
+    },
+    {
+      "app": "issue-triage",
+      "change": "strip repeated tool observations while preserving IDs and error lines",
+      "completion_tokens": 63,
+      "idx": 33,
+      "latency_ms": 397.87,
+      "mode": "unique-prefix",
+      "tokens_per_s": 158.34,
+      "trace_id": "7bec8637012d4fc6b21367aa3496bef9"
+    },
+    {
+      "app": "issue-triage",
+      "change": "reuse identical repository summaries across follow-up edits",
+      "completion_tokens": 63,
+      "idx": 34,
+      "latency_ms": 394.76,
+      "mode": "unique-prefix",
+      "tokens_per_s": 159.59,
+      "trace_id": "b5429e2041a14ca4910e48e66745f9b8"
+    },
+    {
+      "app": "issue-triage",
+      "change": "route requests with the same prefix to the same warm worker",
+      "completion_tokens": 67,
+      "idx": 35,
+      "latency_ms": 416.06,
+      "mode": "unique-prefix",
+      "tokens_per_s": 161.03,
+      "trace_id": "cf28570aa2da410e8d6afa2d81c9a69e"
+    },
+    {
+      "app": "release-runner",
+      "change": "cache stable project instructions between turns",
+      "completion_tokens": 74,
+      "idx": 36,
+      "latency_ms": 449.77,
+      "mode": "unique-prefix",
+      "tokens_per_s": 164.53,
+      "trace_id": "91af41214b984057b0de14409573b882"
+    },
+    {
+      "app": "release-runner",
+      "change": "predict maximum answer length before generation",
+      "completion_tokens": 67,
+      "idx": 37,
+      "latency_ms": 419.21,
+      "mode": "unique-prefix",
+      "tokens_per_s": 159.83,
+      "trace_id": "82568b4371e74d83acdcbb561f688c19"
+    },
+    {
+      "app": "release-runner",
+      "change": "isolate long prefill requests from short edit requests",
+      "completion_tokens": 43,
+      "idx": 38,
+      "latency_ms": 303.98,
+      "mode": "unique-prefix",
+      "tokens_per_s": 141.46,
+      "trace_id": "5697cb69d7f2431099649f523f06d33f"
+    },
+    {
+      "app": "release-runner",
+      "change": "strip repeated tool observations while preserving IDs and error lines",
+      "completion_tokens": 65,
+      "idx": 39,
+      "latency_ms": 416.3,
+      "mode": "unique-prefix",
+      "tokens_per_s": 156.14,
+      "trace_id": "a9959418236b48fca748acbfab1a683f"
+    },
+    {
+      "app": "release-runner",
+      "change": "reuse identical repository summaries across follow-up edits",
+      "completion_tokens": 72,
+      "idx": 40,
+      "latency_ms": 438.23,
+      "mode": "unique-prefix",
+      "tokens_per_s": 164.3,
+      "trace_id": "001a5bff3e8544df9885a9069842e516"
+    },
+    {
+      "app": "release-runner",
+      "change": "route requests with the same prefix to the same warm worker",
+      "completion_tokens": 78,
+      "idx": 41,
+      "latency_ms": 470.2,
+      "mode": "unique-prefix",
+      "tokens_per_s": 165.89,
+      "trace_id": "f72d548d2bd9488686d34fd159cb4549"
+    },
+    {
+      "app": "invoice-audit",
+      "change": "cache stable project instructions between turns",
+      "completion_tokens": 55,
+      "idx": 42,
+      "latency_ms": 355.42,
+      "mode": "unique-prefix",
+      "tokens_per_s": 154.75,
+      "trace_id": "4453b3aaacd4499399043fb4d353775f"
+    },
+    {
+      "app": "invoice-audit",
+      "change": "predict maximum answer length before generation",
+      "completion_tokens": 64,
+      "idx": 43,
+      "latency_ms": 398.12,
+      "mode": "unique-prefix",
+      "tokens_per_s": 160.75,
+      "trace_id": "cabe793aa0804cc6acc392210c812860"
+    },
+    {
+      "app": "invoice-audit",
+      "change": "isolate long prefill requests from short edit requests",
+      "completion_tokens": 47,
+      "idx": 44,
+      "latency_ms": 320.66,
+      "mode": "unique-prefix",
+      "tokens_per_s": 146.57,
+      "trace_id": "9554a88b3cae4339b2a7042c2453a9a2"
+    },
+    {
+      "app": "invoice-audit",
+      "change": "strip repeated tool observations while preserving IDs and error lines",
+      "completion_tokens": 62,
+      "idx": 45,
+      "latency_ms": 391.53,
+      "mode": "unique-prefix",
+      "tokens_per_s": 158.35,
+      "trace_id": "ddede086de2b4a5fad442ac14d99343c"
+    },
+    {
+      "app": "invoice-audit",
+      "change": "reuse identical repository summaries across follow-up edits",
+      "completion_tokens": 63,
+      "idx": 46,
+      "latency_ms": 396.64,
+      "mode": "unique-prefix",
+      "tokens_per_s": 158.83,
+      "trace_id": "9de42bf1633b4d72a5a01ddcb0c62139"
+    },
+    {
+      "app": "invoice-audit",
+      "change": "route requests with the same prefix to the same warm worker",
+      "completion_tokens": 65,
+      "idx": 47,
+      "latency_ms": 405.69,
+      "mode": "unique-prefix",
+      "tokens_per_s": 160.22,
+      "trace_id": "626783572dd641248504aeb060380d29"
+    },
+    {
+      "app": "repo-map",
+      "change": "cache stable project instructions between turns",
+      "completion_tokens": 53,
+      "idx": 48,
+      "latency_ms": 339.22,
+      "mode": "shared-prefix",
+      "tokens_per_s": 156.24,
+      "trace_id": "60d13f41230743a0bca661674cde8a54"
+    },
+    {
+      "app": "repo-map",
+      "change": "predict maximum answer length before generation",
+      "completion_tokens": 80,
+      "idx": 49,
+      "latency_ms": 485.02,
+      "mode": "shared-prefix",
+      "tokens_per_s": 164.94,
+      "trace_id": "247fd861c4f24c7884219589cb3d63c4"
+    },
+    {
+      "app": "repo-map",
+      "change": "isolate long prefill requests from short edit requests",
+      "completion_tokens": 49,
+      "idx": 50,
+      "latency_ms": 327.98,
+      "mode": "shared-prefix",
+      "tokens_per_s": 149.4,
+      "trace_id": "c1753cc9af304295b9492e3a88ca57af"
+    },
+    {
+      "app": "repo-map",
+      "change": "strip repeated tool observations while preserving IDs and error lines",
+      "completion_tokens": 93,
+      "idx": 51,
+      "latency_ms": 535.47,
+      "mode": "shared-prefix",
+      "tokens_per_s": 173.68,
+      "trace_id": "43657739676146d1aafce68809b6d6c8"
+    },
+    {
+      "app": "repo-map",
+      "change": "reuse identical repository summaries across follow-up edits",
+      "completion_tokens": 75,
+      "idx": 52,
+      "latency_ms": 449.8,
+      "mode": "shared-prefix",
+      "tokens_per_s": 166.74,
+      "trace_id": "51337e2b737b4c179f40959e42e51660"
+    },
+    {
+      "app": "repo-map",
+      "change": "route requests with the same prefix to the same warm worker",
+      "completion_tokens": 70,
+      "idx": 53,
+      "latency_ms": 426.06,
+      "mode": "shared-prefix",
+      "tokens_per_s": 164.3,
+      "trace_id": "a753baa32d9e4c86af40cb11a9a9d3ff"
+    },
+    {
+      "app": "issue-triage",
+      "change": "cache stable project instructions between turns",
+      "completion_tokens": 54,
+      "idx": 54,
+      "latency_ms": 350.63,
+      "mode": "shared-prefix",
+      "tokens_per_s": 154.01,
+      "trace_id": "73f984321d364a07a5a7b702233806b3"
+    },
+    {
+      "app": "issue-triage",
+      "change": "predict maximum answer length before generation",
+      "completion_tokens": 74,
+      "idx": 55,
+      "latency_ms": 440.0,
+      "mode": "shared-prefix",
+      "tokens_per_s": 168.18,
+      "trace_id": "fb67dac5a20c4dddaf19fe45a8278bec"
+    },
+    {
+      "app": "issue-triage",
+      "change": "isolate long prefill requests from short edit requests",
+      "completion_tokens": 43,
+      "idx": 56,
+      "latency_ms": 297.08,
+      "mode": "shared-prefix",
+      "tokens_per_s": 144.74,
+      "trace_id": "c3cd0317daac4f1fb2543386992e23ca"
+    },
+    {
+      "app": "issue-triage",
+      "change": "strip repeated tool observations while preserving IDs and error lines",
+      "completion_tokens": 85,
+      "idx": 57,
+      "latency_ms": 492.77,
+      "mode": "shared-prefix",
+      "tokens_per_s": 172.49,
+      "trace_id": "d6ee6c1a0b36479d9c0a42c523377058"
+    },
+    {
+      "app": "issue-triage",
+      "change": "reuse identical repository summaries across follow-up edits",
+      "completion_tokens": 77,
+      "idx": 58,
+      "latency_ms": 459.07,
+      "mode": "shared-prefix",
+      "tokens_per_s": 167.73,
+      "trace_id": "74739e05b84f418aad25edafd5f01fc1"
+    },
+    {
+      "app": "issue-triage",
+      "change": "route requests with the same prefix to the same warm worker",
+      "completion_tokens": 80,
+      "idx": 59,
+      "latency_ms": 489.37,
+      "mode": "shared-prefix",
+      "tokens_per_s": 163.48,
+      "trace_id": "c26653eb48b244efa48a4e78fca334e5"
+    },
+    {
+      "app": "release-runner",
+      "change": "cache stable project instructions between turns",
+      "completion_tokens": 53,
+      "idx": 60,
+      "latency_ms": 345.88,
+      "mode": "shared-prefix",
+      "tokens_per_s": 153.23,
+      "trace_id": "675bbc4b10de4506954379dafd21ab1d"
+    },
+    {
+      "app": "release-runner",
+      "change": "predict maximum answer length before generation",
+      "completion_tokens": 79,
+      "idx": 61,
+      "latency_ms": 468.33,
+      "mode": "shared-prefix",
+      "tokens_per_s": 168.68,
+      "trace_id": "64f0c270d69449caa87f71fadcda8823"
+    },
+    {
+      "app": "release-runner",
+      "change": "isolate long prefill requests from short edit requests",
+      "completion_tokens": 46,
+      "idx": 62,
+      "latency_ms": 312.5,
+      "mode": "shared-prefix",
+      "tokens_per_s": 147.2,
+      "trace_id": "b71963270fc64bcd9d22a7224d5f6d93"
+    },
+    {
+      "app": "release-runner",
+      "change": "strip repeated tool observations while preserving IDs and error lines",
+      "completion_tokens": 101,
+      "idx": 63,
+      "latency_ms": 568.66,
+      "mode": "shared-prefix",
+      "tokens_per_s": 177.61,
+      "trace_id": "9b2a86d37e3e475bbeea935a00a02da8"
+    },
+    {
+      "app": "release-runner",
+      "change": "reuse identical repository summaries across follow-up edits",
+      "completion_tokens": 69,
+      "idx": 64,
+      "latency_ms": 420.25,
+      "mode": "shared-prefix",
+      "tokens_per_s": 164.19,
+      "trace_id": "38396648754e4d5e8b7d7eed77ee09e5"
+    },
+    {
+      "app": "release-runner",
+      "change": "route requests with the same prefix to the same warm worker",
+      "completion_tokens": 89,
+      "idx": 65,
+      "latency_ms": 525.01,
+      "mode": "shared-prefix",
+      "tokens_per_s": 169.52,
+      "trace_id": "bca05c4d67f44e3e8bd38deb9d0e9ef6"
+    },
+    {
+      "app": "invoice-audit",
+      "change": "cache stable project instructions between turns",
+      "completion_tokens": 54,
+      "idx": 66,
+      "latency_ms": 351.59,
+      "mode": "shared-prefix",
+      "tokens_per_s": 153.59,
+      "trace_id": "cef5d445814143de8e64140d57fe5d26"
+    },
+    {
+      "app": "invoice-audit",
+      "change": "predict maximum answer length before generation",
+      "completion_tokens": 76,
+      "idx": 67,
+      "latency_ms": 451.26,
+      "mode": "shared-prefix",
+      "tokens_per_s": 168.42,
+      "trace_id": "75d63db29ddc4fdc8e78de9096de6719"
+    },
+    {
+      "app": "invoice-audit",
+      "change": "isolate long prefill requests from short edit requests",
+      "completion_tokens": 46,
+      "idx": 68,
+      "latency_ms": 313.93,
+      "mode": "shared-prefix",
+      "tokens_per_s": 146.53,
+      "trace_id": "d921c08ae4964231be938e6b1b764c83"
+    },
+    {
+      "app": "invoice-audit",
+      "change": "strip repeated tool observations while preserving IDs and error lines",
+      "completion_tokens": 110,
+      "idx": 69,
+      "latency_ms": 630.7,
+      "mode": "shared-prefix",
+      "tokens_per_s": 174.41,
+      "trace_id": "d2b3ea41437e4f3a85646c650fda85ef"
+    },
+    {
+      "app": "invoice-audit",
+      "change": "reuse identical repository summaries across follow-up edits",
+      "completion_tokens": 66,
+      "idx": 70,
+      "latency_ms": 406.42,
+      "mode": "shared-prefix",
+      "tokens_per_s": 162.39,
+      "trace_id": "2cd80dca26f14ed4918985965cf935ce"
+    },
+    {
+      "app": "invoice-audit",
+      "change": "route requests with the same prefix to the same warm worker",
+      "completion_tokens": 73,
+      "idx": 71,
+      "latency_ms": 440.46,
+      "mode": "shared-prefix",
+      "tokens_per_s": 165.74,
+      "trace_id": "6e3e8ff98bfa4264bd25cab3b9c4690b"
+    },
+    {
+      "app": "repo-map",
+      "change": "cache stable project instructions between turns",
+      "completion_tokens": 53,
+      "idx": 72,
+      "latency_ms": 340.74,
+      "mode": "shared-prefix",
+      "tokens_per_s": 155.55,
+      "trace_id": "e0a2df4002944f3bbc0c30eba61610bc"
+    },
+    {
+      "app": "repo-map",
+      "change": "predict maximum answer length before generation",
+      "completion_tokens": 80,
+      "idx": 73,
+      "latency_ms": 463.08,
+      "mode": "shared-prefix",
+      "tokens_per_s": 172.76,
+      "trace_id": "50d39230b0714a4591f20ffea62fd6f5"
+    },
+    {
+      "app": "repo-map",
+      "change": "isolate long prefill requests from short edit requests",
+      "completion_tokens": 49,
+      "idx": 74,
+      "latency_ms": 319.38,
+      "mode": "shared-prefix",
+      "tokens_per_s": 153.42,
+      "trace_id": "bbe54da5f6d948f9a810ad58de870a0c"
+    },
+    {
+      "app": "repo-map",
+      "change": "strip repeated tool observations while preserving IDs and error lines",
+      "completion_tokens": 93,
+      "idx": 75,
+      "latency_ms": 523.39,
+      "mode": "shared-prefix",
+      "tokens_per_s": 177.69,
+      "trace_id": "b09a66e2d2da4834a01350c6292213ce"
+    },
+    {
+      "app": "repo-map",
+      "change": "reuse identical repository summaries across follow-up edits",
+      "completion_tokens": 75,
+      "idx": 76,
+      "latency_ms": 442.57,
+      "mode": "shared-prefix",
+      "tokens_per_s": 169.47,
+      "trace_id": "e5812f76dc9b4563a801bb17aaf9bb7d"
+    },
+    {
+      "app": "repo-map",
+      "change": "route requests with the same prefix to the same warm worker",
+      "completion_tokens": 70,
+      "idx": 77,
+      "latency_ms": 419.05,
+      "mode": "shared-prefix",
+      "tokens_per_s": 167.04,
+      "trace_id": "041a8bb05fc2422eb06f1889214d02aa"
+    },
+    {
+      "app": "issue-triage",
+      "change": "cache stable project instructions between turns",
+      "completion_tokens": 54,
+      "idx": 78,
+      "latency_ms": 344.12,
+      "mode": "shared-prefix",
+      "tokens_per_s": 156.92,
+      "trace_id": "4574200d4770470b835d90fe9e7f9408"
+    },
+    {
+      "app": "issue-triage",
+      "change": "predict maximum answer length before generation",
+      "completion_tokens": 74,
+      "idx": 79,
+      "latency_ms": 448.46,
+      "mode": "shared-prefix",
+      "tokens_per_s": 165.01,
+      "trace_id": "aca805bb15964cefb9d2b7bb8200bb2d"
+    },
+    {
+      "app": "issue-triage",
+      "change": "isolate long prefill requests from short edit requests",
+      "completion_tokens": 43,
+      "idx": 80,
+      "latency_ms": 291.41,
+      "mode": "shared-prefix",
+      "tokens_per_s": 147.56,
+      "trace_id": "1288e46606d94f1bb91cc457237290ed"
+    },
+    {
+      "app": "issue-triage",
+      "change": "strip repeated tool observations while preserving IDs and error lines",
+      "completion_tokens": 85,
+      "idx": 81,
+      "latency_ms": 488.75,
+      "mode": "shared-prefix",
+      "tokens_per_s": 173.91,
+      "trace_id": "27a1964969df4ecc970f56f6ea699166"
+    },
+    {
+      "app": "issue-triage",
+      "change": "reuse identical repository summaries across follow-up edits",
+      "completion_tokens": 77,
+      "idx": 82,
+      "latency_ms": 453.2,
+      "mode": "shared-prefix",
+      "tokens_per_s": 169.9,
+      "trace_id": "79d029a2b0204edf963b2fe4d2c8d704"
+    },
+    {
+      "app": "issue-triage",
+      "change": "route requests with the same prefix to the same warm worker",
+      "completion_tokens": 80,
+      "idx": 83,
+      "latency_ms": 466.82,
+      "mode": "shared-prefix",
+      "tokens_per_s": 171.37,
+      "trace_id": "4f493920525440229833f6fa53d842bd"
+    },
+    {
+      "app": "release-runner",
+      "change": "cache stable project instructions between turns",
+      "completion_tokens": 53,
+      "idx": 84,
+      "latency_ms": 344.42,
+      "mode": "shared-prefix",
+      "tokens_per_s": 153.88,
+      "trace_id": "c1d7d08169854e5693799900def50410"
+    },
+    {
+      "app": "release-runner",
+      "change": "predict maximum answer length before generation",
+      "completion_tokens": 79,
+      "idx": 85,
+      "latency_ms": 458.14,
+      "mode": "shared-prefix",
+      "tokens_per_s": 172.43,
+      "trace_id": "636b4a9ad7914ef38cb5dc2feeb89f2d"
+    },
+    {
+      "app": "release-runner",
+      "change": "isolate long prefill requests from short edit requests",
+      "completion_tokens": 46,
+      "idx": 86,
+      "latency_ms": 305.86,
+      "mode": "shared-prefix",
+      "tokens_per_s": 150.4,
+      "trace_id": "afc7b019bcf0409abfbf131e90085395"
+    },
+    {
+      "app": "release-runner",
+      "change": "strip repeated tool observations while preserving IDs and error lines",
+      "completion_tokens": 101,
+      "idx": 87,
+      "latency_ms": 560.87,
+      "mode": "shared-prefix",
+      "tokens_per_s": 180.08,
+      "trace_id": "2a2301e6508149699bc5a9085f890e9b"
+    },
+    {
+      "app": "release-runner",
+      "change": "reuse identical repository summaries across follow-up edits",
+      "completion_tokens": 69,
+      "idx": 88,
+      "latency_ms": 414.62,
+      "mode": "shared-prefix",
+      "tokens_per_s": 166.42,
+      "trace_id": "231a477cd1cb485c88a7f34a04556f5c"
+    },
+    {
+      "app": "release-runner",
+      "change": "route requests with the same prefix to the same warm worker",
+      "completion_tokens": 89,
+      "idx": 89,
+      "latency_ms": 524.91,
+      "mode": "shared-prefix",
+      "tokens_per_s": 169.55,
+      "trace_id": "4f73502c16d443b9b1d3c2acde455ba6"
+    },
+    {
+      "app": "invoice-audit",
+      "change": "cache stable project instructions between turns",
+      "completion_tokens": 54,
+      "idx": 90,
+      "latency_ms": 342.48,
+      "mode": "shared-prefix",
+      "tokens_per_s": 157.67,
+      "trace_id": "763567b29ae14c5a9c0701193d8aaaf9"
+    },
+    {
+      "app": "invoice-audit",
+      "change": "predict maximum answer length before generation",
+      "completion_tokens": 76,
+      "idx": 91,
+      "latency_ms": 442.54,
+      "mode": "shared-prefix",
+      "tokens_per_s": 171.74,
+      "trace_id": "bf416e176f4a4ed994a912ab9a63a06a"
+    },
+    {
+      "app": "invoice-audit",
+      "change": "isolate long prefill requests from short edit requests",
+      "completion_tokens": 46,
+      "idx": 92,
+      "latency_ms": 305.17,
+      "mode": "shared-prefix",
+      "tokens_per_s": 150.74,
+      "trace_id": "79aa1e5d795c4791b23fe6655fdc204d"
+    },
+    {
+      "app": "invoice-audit",
+      "change": "strip repeated tool observations while preserving IDs and error lines",
+      "completion_tokens": 110,
+      "idx": 93,
+      "latency_ms": 608.78,
+      "mode": "shared-prefix",
+      "tokens_per_s": 180.69,
+      "trace_id": "dc303f05d21548aba7ad620029d33be5"
+    },
+    {
+      "app": "invoice-audit",
+      "change": "reuse identical repository summaries across follow-up edits",
+      "completion_tokens": 66,
+      "idx": 94,
+      "latency_ms": 399.64,
+      "mode": "shared-prefix",
+      "tokens_per_s": 165.15,
+      "trace_id": "89768a39e8454acc97a1edef3850c8c2"
+    },
+    {
+      "app": "invoice-audit",
+      "change": "route requests with the same prefix to the same warm worker",
+      "completion_tokens": 73,
+      "idx": 95,
+      "latency_ms": 433.45,
+      "mode": "shared-prefix",
+      "tokens_per_s": 168.42,
+      "trace_id": "bc55389b57ea4fdab1efcbf5ad610903"
+    }
+  ],
+  "summary": {
+    "shared-prefix": {
+      "avg_completion_tokens": 70.62,
+      "avg_latency_ms": 426.44,
+      "avg_tokens_per_s": 163.86,
+      "count": 48,
+      "p95_latency_ms": 560.87
+    },
+    "shared_prefix_improvement_pct": -6.22,
+    "unique-prefix": {
+      "avg_completion_tokens": 63.17,
+      "avg_latency_ms": 401.45,
+      "avg_tokens_per_s": 156.28,
+      "count": 48,
+      "p95_latency_ms": 490.21
+    }
+  },
+  "title": "Live RTX 3090 vLLM Prefix Benchmark"
+}

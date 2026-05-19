@@ -1,0 +1,89 @@
+<section class="section section-hero">
+  <div class="section-inner" style="padding-top: 0;">
+    <p class="eyebrow">Section 03 / Router lab</p>
+    <h1 class="display" style="margin-top: 18px;">Change the trace shape. <em class="italic">Watch the policy move.</em></h1>
+    <p class="lede" style="margin-top: 28px;">
+      Deterministic replay. Drag the sliders and the runtime evaluates all six candidate policies against the resulting trace shape. The winner is the lowest predicted latency under the same Qwen3-4B-AWQ baseline as the live runs.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="router-grid">
+      <form
+        class="router-controls"
+        hx-get="/partials/router-result"
+        hx-target="#router-result"
+        hx-trigger="input changed delay:80ms, change"
+        hx-swap="innerHTML"
+      >
+        <h3>Trace shape</h3>
+
+        <div class="control">
+          <div class="control-head">
+            <label for="rt-prompt">Prompt tokens</label>
+            <span class="value"><span id="val-prompt">6,400</span><span class="unit">tk</span></span>
+          </div>
+          <input id="rt-prompt" type="range" name="prompt_tokens" min="128" max="32000" step="128" value="6400" data-display="val-prompt" data-fmt="comma" />
+        </div>
+
+        <div class="control">
+          <div class="control-head">
+            <label for="rt-completion">Completion tokens</label>
+            <span class="value"><span id="val-completion">384</span><span class="unit">tk</span></span>
+          </div>
+          <input id="rt-completion" type="range" name="completion_tokens" min="16" max="4096" step="16" value="384" data-display="val-completion" data-fmt="comma" />
+        </div>
+
+        <div class="control">
+          <div class="control-head">
+            <label for="rt-tools">Tool calls in turn</label>
+            <span class="value"><span id="val-tools">5</span></span>
+          </div>
+          <input id="rt-tools" type="range" name="tool_calls" min="0" max="32" step="1" value="5" data-display="val-tools" />
+        </div>
+
+        <div class="control">
+          <div class="control-head">
+            <label for="rt-messages">Message count</label>
+            <span class="value"><span id="val-messages">10</span></span>
+          </div>
+          <input id="rt-messages" type="range" name="message_count" min="1" max="80" step="1" value="10" data-display="val-messages" />
+        </div>
+
+        <div class="control">
+          <div class="control-head">
+            <label>Cache state</label>
+            <span class="value" id="val-cache">warm</span>
+          </div>
+          <div class="toggle-group" role="radiogroup">
+            <button class="toggle is-active" type="button" data-cache="warm">warm</button>
+            <button class="toggle" type="button" data-cache="cold">cold</button>
+            <button class="toggle" type="button" data-cache="none">none</button>
+          </div>
+          <input type="hidden" name="cache_state" id="rt-cache" value="warm" />
+        </div>
+      </form>
+
+      <div id="router-result">
+        {% include "partials/router_result.html" %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="two-col">
+      <div>
+        <p class="eyebrow">How to read this</p>
+        <h2>The router is shape-aware, not content-aware.</h2>
+      </div>
+      <div class="body">
+        <p>The router sees only metadata: prompt size, decode size, tool count, prefix hash, message history. No content, no embeddings, no private corpus. That is the whole point: <span class="italic">runtime policy is a serving decision, not a content decision.</span></p>
+        <p>Crank the prompt to 16K with a warm prefix &mdash; <strong style="color: var(--phos);">prefix-aware-routing</strong> or <strong style="color: var(--phos);">policy-model</strong> dominates. Drop the prompt and turn the cache off &mdash; <strong style="color: var(--amber);">max-token-prediction</strong> or <strong style="color: var(--amber);">naive</strong> take over. The decision is mechanical.</p>
+      </div>
+    </div>
+  </div>
+</section>

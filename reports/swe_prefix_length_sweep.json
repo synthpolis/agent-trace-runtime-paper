@@ -1,0 +1,51 @@
+{
+  "raw_personal_data_used": false,
+  "results": [
+    {
+      "context_repeat": 1,
+      "count_per_mode": 10,
+      "shared_avg_latency_ms": 132.14,
+      "shared_p95_latency_ms": 134.48,
+      "shared_prefix_improvement_pct": 5.32,
+      "unique_avg_latency_ms": 139.56,
+      "unique_p95_latency_ms": 144.66
+    },
+    {
+      "context_repeat": 2,
+      "count_per_mode": 10,
+      "shared_avg_latency_ms": 138.54,
+      "shared_p95_latency_ms": 145.67,
+      "shared_prefix_improvement_pct": 4.34,
+      "unique_avg_latency_ms": 144.83,
+      "unique_p95_latency_ms": 155.52
+    },
+    {
+      "context_repeat": 4,
+      "count_per_mode": 10,
+      "shared_avg_latency_ms": 138.47,
+      "shared_p95_latency_ms": 151.29,
+      "shared_prefix_improvement_pct": 11.32,
+      "unique_avg_latency_ms": 156.14,
+      "unique_p95_latency_ms": 161.01
+    },
+    {
+      "context_repeat": 8,
+      "count_per_mode": 10,
+      "shared_avg_latency_ms": 151.47,
+      "shared_p95_latency_ms": 161.57,
+      "shared_prefix_improvement_pct": 17.34,
+      "unique_avg_latency_ms": 183.25,
+      "unique_p95_latency_ms": 195.41
+    },
+    {
+      "context_repeat": 16,
+      "count_per_mode": 10,
+      "shared_avg_latency_ms": 162.56,
+      "shared_p95_latency_ms": 166.99,
+      "shared_prefix_improvement_pct": 26.9,
+      "unique_avg_latency_ms": 222.37,
+      "unique_p95_latency_ms": 232.51
+    }
+  ],
+  "title": "Prefix Length Sweep"
+}

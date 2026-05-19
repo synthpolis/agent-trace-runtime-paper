@@ -1,0 +1,424 @@
+{
+  "model": "Qwen/Qwen3-4B-AWQ",
+  "raw_personal_data_used": false,
+  "rows": [
+    {
+      "app": "astropy/astropy",
+      "change": "Modeling's `separability_matrix` does not compute separability correctly for nested CompoundModels\nConsider the following model:\r\n\r\n```python\r\nfrom astropy.modeling import models as m\r\nfrom astropy.modeling.separable imp",
+      "completion_tokens": 15,
+      "idx": 0,
+      "latency_ms": 663.58,
+      "mode": "unique-prefix",
+      "tokens_per_s": 22.6,
+      "trace_id": "560f85c1d5104955aff9829033cc70a0"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "TimeSeries: misleading exception when required column check fails.\n<!-- This comments are hidden when you submit the issue,\r\nso you do not need to remove them! -->\r\n\r\n<!-- Please be sure to check out our contributing gui",
+      "completion_tokens": 15,
+      "idx": 1,
+      "latency_ms": 605.71,
+      "mode": "unique-prefix",
+      "tokens_per_s": 24.76,
+      "trace_id": "48e5e0d291bd4e549e0fb6f17ffacc02"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Consider removing auto-transform of structured column into NdarrayMixin\n<!-- This comments are hidden when you submit the issue,\r\nso you do not need to remove them! -->\r\n\r\n<!-- Please be sure to check out our contributin",
+      "completion_tokens": 15,
+      "idx": 2,
+      "latency_ms": 629.59,
+      "mode": "unique-prefix",
+      "tokens_per_s": 23.82,
+      "trace_id": "0be4c1670ff74fd0ac0d43af46efa309"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "A direct approach to ITRS to Observed transformations that stays within the ITRS.\n<!-- This comments are hidden when you submit the issue,\r\nso you do not need to remove them! -->\r\n\r\n<!-- Please be sure to check out our c",
+      "completion_tokens": 15,
+      "idx": 3,
+      "latency_ms": 629.78,
+      "mode": "unique-prefix",
+      "tokens_per_s": 23.82,
+      "trace_id": "32e2845268524f788f01e7e6f057128f"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "ASCII table output to HTML does not support supplied \"formats\"\n<!-- This comments are hidden when you submit the issue,\r\nso you do not need to remove them! -->\r\n\r\n<!-- Please be sure to check out our contributing guideli",
+      "completion_tokens": 15,
+      "idx": 4,
+      "latency_ms": 619.72,
+      "mode": "unique-prefix",
+      "tokens_per_s": 24.2,
+      "trace_id": "5aac1125ab284897ad7981429a4ddbce"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Inconsistent behavior of `world_to_pixel` in `SlicedLowLevelWCS` \n<!-- This comments are hidden when you submit the issue,\r\nso you do not need to remove them! -->\r\n\r\n<!-- Please be sure to check out our contributing guid",
+      "completion_tokens": 15,
+      "idx": 5,
+      "latency_ms": 618.6,
+      "mode": "unique-prefix",
+      "tokens_per_s": 24.25,
+      "trace_id": "d6b9c878ecfb4cb3a749733cf40712f2"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Should `Quantity.__array_ufunc__()` return `NotImplemented` instead of raising `ValueError` if the inputs are incompatible?\n### Description\r\nI'm trying to implement a duck type of `astropy.units.Quantity`. If you are int",
+      "completion_tokens": 15,
+      "idx": 6,
+      "latency_ms": 614.19,
+      "mode": "unique-prefix",
+      "tokens_per_s": 24.42,
+      "trace_id": "3eeb301121eb4ad5bfea6a20661c59d4"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Subclassed SkyCoord gives misleading attribute access message\nI'm trying to subclass `SkyCoord`, and add some custom properties. This all seems to be working fine, but when I have a custom property (`prop` below) that tr",
+      "completion_tokens": 15,
+      "idx": 7,
+      "latency_ms": 596.69,
+      "mode": "unique-prefix",
+      "tokens_per_s": 25.14,
+      "trace_id": "75b41bfd0f834da7b0472e2243803c0c"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Please support header rows in RestructuredText output\n### Description\r\n\r\nIt would be great if the following would work:\r\n\r\n```Python\r\n>>> from astropy.table import QTable\r\n>>> import astropy.units as u\r\n>>> import sys\r\n>",
+      "completion_tokens": 15,
+      "idx": 8,
+      "latency_ms": 752.96,
+      "mode": "unique-prefix",
+      "tokens_per_s": 19.92,
+      "trace_id": "11dea93b159f4436b2415c5efe031594"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "IndexError: tuple index out of range in identify_format (io.registry)\n<!-- This comments are hidden when you submit the issue,\r\nso you do not need to remove them! -->\r\n\r\n<!-- Please be sure to check out our contributing ",
+      "completion_tokens": 15,
+      "idx": 9,
+      "latency_ms": 666.29,
+      "mode": "unique-prefix",
+      "tokens_per_s": 22.51,
+      "trace_id": "3a029f4be8af4f098407d901dda4e009"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "ascii.qdp Table format assumes QDP commands are upper case\n### Description\n\nascii.qdp assumes that commands in a QDP file are upper case, for example, for errors they must be \"READ SERR 1 2\" whereas QDP itself is not cas",
+      "completion_tokens": 15,
+      "idx": 10,
+      "latency_ms": 772.41,
+      "mode": "unique-prefix",
+      "tokens_per_s": 19.42,
+      "trace_id": "ed6f44eb29594d209eb09363eb2d137e"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Incorrect units read from MRT (CDS format) files with astropy.table\n### Description\n\nWhen reading MRT files (formatted according to the CDS standard which is also the format recommended by AAS/ApJ) with `format='ascii.cd",
+      "completion_tokens": 15,
+      "idx": 11,
+      "latency_ms": 591.46,
+      "mode": "unique-prefix",
+      "tokens_per_s": 25.36,
+      "trace_id": "5ed32854935847519a5a8505429ec486"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "`io.fits.Card` may use a string representation of floats that is larger than necessary\n### Description\n\nIn some scenarios, `io.fits.Card` may use a string representation of floats that is larger than necessary, which can",
+      "completion_tokens": 15,
+      "idx": 12,
+      "latency_ms": 686.03,
+      "mode": "unique-prefix",
+      "tokens_per_s": 21.87,
+      "trace_id": "b2c3f2ede4004e8290affc090a0f45cc"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "`io.fits.FITSDiff` may sometimes report differences between identical files\n### Description\n\nIn some scenarios, `io.fits.FITSDiff` may report differences between identical files, even when comparing the same file to itse",
+      "completion_tokens": 15,
+      "idx": 13,
+      "latency_ms": 692.06,
+      "mode": "unique-prefix",
+      "tokens_per_s": 21.67,
+      "trace_id": "acc3a6c29fce4cf6a8043e0ff3f508a9"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Inconsistency in double single-quote ('') management in FITS Card\n### Description\r\n\r\nThe management of single-quotes in FITS cards seem correct, except *sometimes* when dealing with null strings, i.e. double single quote",
+      "completion_tokens": 15,
+      "idx": 14,
+      "latency_ms": 651.87,
+      "mode": "unique-prefix",
+      "tokens_per_s": 23.01,
+      "trace_id": "b423ab1984b74828a81ffb097eae6b3b"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "In v5.3, NDDataRef mask propagation fails when one of the operand does not have a mask\n### Description\n\nThis applies to v5.3. \r\n\r\nIt looks like when one of the operand does not have a mask, the mask propagation when doin",
+      "completion_tokens": 15,
+      "idx": 15,
+      "latency_ms": 722.11,
+      "mode": "unique-prefix",
+      "tokens_per_s": 20.77,
+      "trace_id": "fd6560b8dab148d78eb0baa9a88fcfb6"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "InheritDocstrings metaclass doesn't work for properties\nInside the InheritDocstrings metaclass it uses `inspect.isfunction` which returns `False` for properties.\n",
+      "completion_tokens": 15,
+      "idx": 16,
+      "latency_ms": 321.25,
+      "mode": "unique-prefix",
+      "tokens_per_s": 46.69,
+      "trace_id": "45b8a8ff0b3f4d0794b0e31cb1ae9635"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "units.quantity_input decorator fails for constructors with type hinted return value -> None\n### Summary\r\nI am using the `units.quantity_input` decorator with typing hints for constructors, however when I add the correct ",
+      "completion_tokens": 15,
+      "idx": 17,
+      "latency_ms": 666.14,
+      "mode": "unique-prefix",
+      "tokens_per_s": 22.52,
+      "trace_id": "2fb9b4bc30954e9ab2c9d1e9a40414f6"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Unit equality comparison with None raises TypeError for UnrecognizedUnit\n```\r\nIn [12]: x = u.Unit('asdf', parse_strict='silent')\r\n\r\nIn [13]: x == None  # Should be False\r\n-------------------------------------------------",
+      "completion_tokens": 15,
+      "idx": 18,
+      "latency_ms": 659.96,
+      "mode": "unique-prefix",
+      "tokens_per_s": 22.73,
+      "trace_id": "b006c65cac0d4d6596031a477d1f972b"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "minversion failures\nThe change in PR #7647 causes `minversion` to fail in certain cases, e.g.:\r\n```\r\n>>> from astropy.utils import minversion\r\n>>> minversion('numpy', '1.14dev')\r\nTypeError                                ",
+      "completion_tokens": 15,
+      "idx": 19,
+      "latency_ms": 722.93,
+      "mode": "unique-prefix",
+      "tokens_per_s": 20.75,
+      "trace_id": "c679f3dae1954d42ae04953ab9a613cc"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Modeling's `separability_matrix` does not compute separability correctly for nested CompoundModels\nConsider the following model:\r\n\r\n```python\r\nfrom astropy.modeling import models as m\r\nfrom astropy.modeling.separable imp",
+      "completion_tokens": 16,
+      "idx": 20,
+      "latency_ms": 173.23,
+      "mode": "shared-prefix",
+      "tokens_per_s": 92.36,
+      "trace_id": "c6654459c92843ad9b827583ee764c4f"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "TimeSeries: misleading exception when required column check fails.\n<!-- This comments are hidden when you submit the issue,\r\nso you do not need to remove them! -->\r\n\r\n<!-- Please be sure to check out our contributing gui",
+      "completion_tokens": 15,
+      "idx": 21,
+      "latency_ms": 192.87,
+      "mode": "shared-prefix",
+      "tokens_per_s": 77.77,
+      "trace_id": "a3de9a166ba04aaba72c3463fd29e940"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Consider removing auto-transform of structured column into NdarrayMixin\n<!-- This comments are hidden when you submit the issue,\r\nso you do not need to remove them! -->\r\n\r\n<!-- Please be sure to check out our contributin",
+      "completion_tokens": 15,
+      "idx": 22,
+      "latency_ms": 192.43,
+      "mode": "shared-prefix",
+      "tokens_per_s": 77.95,
+      "trace_id": "29fdcaeb7d204a2da1df65387d153f7b"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "A direct approach to ITRS to Observed transformations that stays within the ITRS.\n<!-- This comments are hidden when you submit the issue,\r\nso you do not need to remove them! -->\r\n\r\n<!-- Please be sure to check out our c",
+      "completion_tokens": 15,
+      "idx": 23,
+      "latency_ms": 207.04,
+      "mode": "shared-prefix",
+      "tokens_per_s": 72.45,
+      "trace_id": "7ee2841f185641648cce33968111b4df"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "ASCII table output to HTML does not support supplied \"formats\"\n<!-- This comments are hidden when you submit the issue,\r\nso you do not need to remove them! -->\r\n\r\n<!-- Please be sure to check out our contributing guideli",
+      "completion_tokens": 15,
+      "idx": 24,
+      "latency_ms": 184.46,
+      "mode": "shared-prefix",
+      "tokens_per_s": 81.32,
+      "trace_id": "78e09e5f0fc34d86a9de814e1a42aae2"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Inconsistent behavior of `world_to_pixel` in `SlicedLowLevelWCS` \n<!-- This comments are hidden when you submit the issue,\r\nso you do not need to remove them! -->\r\n\r\n<!-- Please be sure to check out our contributing guid",
+      "completion_tokens": 15,
+      "idx": 25,
+      "latency_ms": 197.64,
+      "mode": "shared-prefix",
+      "tokens_per_s": 75.9,
+      "trace_id": "e1703e3597f540e986f999f724f5eb05"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Should `Quantity.__array_ufunc__()` return `NotImplemented` instead of raising `ValueError` if the inputs are incompatible?\n### Description\r\nI'm trying to implement a duck type of `astropy.units.Quantity`. If you are int",
+      "completion_tokens": 15,
+      "idx": 26,
+      "latency_ms": 199.1,
+      "mode": "shared-prefix",
+      "tokens_per_s": 75.34,
+      "trace_id": "d5e02ec2b64f41ac96f023b825378f46"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Subclassed SkyCoord gives misleading attribute access message\nI'm trying to subclass `SkyCoord`, and add some custom properties. This all seems to be working fine, but when I have a custom property (`prop` below) that tr",
+      "completion_tokens": 15,
+      "idx": 27,
+      "latency_ms": 198.46,
+      "mode": "shared-prefix",
+      "tokens_per_s": 75.58,
+      "trace_id": "28cb0787fa884787a46375a8422a1213"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Please support header rows in RestructuredText output\n### Description\r\n\r\nIt would be great if the following would work:\r\n\r\n```Python\r\n>>> from astropy.table import QTable\r\n>>> import astropy.units as u\r\n>>> import sys\r\n>",
+      "completion_tokens": 15,
+      "idx": 28,
+      "latency_ms": 213.39,
+      "mode": "shared-prefix",
+      "tokens_per_s": 70.29,
+      "trace_id": "7cf95b48cf1c498fa034fe81c272387d"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "IndexError: tuple index out of range in identify_format (io.registry)\n<!-- This comments are hidden when you submit the issue,\r\nso you do not need to remove them! -->\r\n\r\n<!-- Please be sure to check out our contributing ",
+      "completion_tokens": 15,
+      "idx": 29,
+      "latency_ms": 205.76,
+      "mode": "shared-prefix",
+      "tokens_per_s": 72.9,
+      "trace_id": "9e57c83033b94e01a0e4352a5dc75972"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "ascii.qdp Table format assumes QDP commands are upper case\n### Description\n\nascii.qdp assumes that commands in a QDP file are upper case, for example, for errors they must be \"READ SERR 1 2\" whereas QDP itself is not cas",
+      "completion_tokens": 15,
+      "idx": 30,
+      "latency_ms": 216.3,
+      "mode": "shared-prefix",
+      "tokens_per_s": 69.35,
+      "trace_id": "5a465374c4364ca1ae95b0a709a26cfd"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Incorrect units read from MRT (CDS format) files with astropy.table\n### Description\n\nWhen reading MRT files (formatted according to the CDS standard which is also the format recommended by AAS/ApJ) with `format='ascii.cd",
+      "completion_tokens": 15,
+      "idx": 31,
+      "latency_ms": 197.85,
+      "mode": "shared-prefix",
+      "tokens_per_s": 75.81,
+      "trace_id": "6cea15093ef244558b12119620be309e"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "`io.fits.Card` may use a string representation of floats that is larger than necessary\n### Description\n\nIn some scenarios, `io.fits.Card` may use a string representation of floats that is larger than necessary, which can",
+      "completion_tokens": 15,
+      "idx": 32,
+      "latency_ms": 200.06,
+      "mode": "shared-prefix",
+      "tokens_per_s": 74.98,
+      "trace_id": "0972c95e928f470999f452b0a6c15fdf"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "`io.fits.FITSDiff` may sometimes report differences between identical files\n### Description\n\nIn some scenarios, `io.fits.FITSDiff` may report differences between identical files, even when comparing the same file to itse",
+      "completion_tokens": 15,
+      "idx": 33,
+      "latency_ms": 221.74,
+      "mode": "shared-prefix",
+      "tokens_per_s": 67.65,
+      "trace_id": "5fa1b317cafd439b85a1a0f256c61dfc"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Inconsistency in double single-quote ('') management in FITS Card\n### Description\r\n\r\nThe management of single-quotes in FITS cards seem correct, except *sometimes* when dealing with null strings, i.e. double single quote",
+      "completion_tokens": 15,
+      "idx": 34,
+      "latency_ms": 187.56,
+      "mode": "shared-prefix",
+      "tokens_per_s": 79.97,
+      "trace_id": "1f177b7f6e6f4f0d90c5fbf7c22fae27"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "In v5.3, NDDataRef mask propagation fails when one of the operand does not have a mask\n### Description\n\nThis applies to v5.3. \r\n\r\nIt looks like when one of the operand does not have a mask, the mask propagation when doin",
+      "completion_tokens": 15,
+      "idx": 35,
+      "latency_ms": 204.44,
+      "mode": "shared-prefix",
+      "tokens_per_s": 73.37,
+      "trace_id": "ed6d1ee523ed4581aadb128093c948cc"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "InheritDocstrings metaclass doesn't work for properties\nInside the InheritDocstrings metaclass it uses `inspect.isfunction` which returns `False` for properties.\n",
+      "completion_tokens": 15,
+      "idx": 36,
+      "latency_ms": 168.37,
+      "mode": "shared-prefix",
+      "tokens_per_s": 89.09,
+      "trace_id": "5f346a55b4954d2fb767eb2d95f88214"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "units.quantity_input decorator fails for constructors with type hinted return value -> None\n### Summary\r\nI am using the `units.quantity_input` decorator with typing hints for constructors, however when I add the correct ",
+      "completion_tokens": 15,
+      "idx": 37,
+      "latency_ms": 195.31,
+      "mode": "shared-prefix",
+      "tokens_per_s": 76.8,
+      "trace_id": "a685b7c644844b1784b8ff26c2ca9738"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "Unit equality comparison with None raises TypeError for UnrecognizedUnit\n```\r\nIn [12]: x = u.Unit('asdf', parse_strict='silent')\r\n\r\nIn [13]: x == None  # Should be False\r\n-------------------------------------------------",
+      "completion_tokens": 15,
+      "idx": 38,
+      "latency_ms": 191.83,
+      "mode": "shared-prefix",
+      "tokens_per_s": 78.19,
+      "trace_id": "6efb7719e7ce422e84cfcbd46a024b0e"
+    },
+    {
+      "app": "astropy/astropy",
+      "change": "minversion failures\nThe change in PR #7647 causes `minversion` to fail in certain cases, e.g.:\r\n```\r\n>>> from astropy.utils import minversion\r\n>>> minversion('numpy', '1.14dev')\r\nTypeError                                ",
+      "completion_tokens": 15,
+      "idx": 39,
+      "latency_ms": 203.8,
+      "mode": "shared-prefix",
+      "tokens_per_s": 73.6,
+      "trace_id": "6fbbc43033b7494b8109112da83cfedc"
+    }
+  ],
+  "summary": {
+    "shared-prefix": {
+      "avg_completion_tokens": 15.05,
+      "avg_latency_ms": 197.58,
+      "avg_tokens_per_s": 76.53,
+      "count": 20,
+      "p95_latency_ms": 216.3
+    },
+    "shared_prefix_improvement_pct": 69.33,
+    "unique-prefix": {
+      "avg_completion_tokens": 15,
+      "avg_latency_ms": 644.17,
+      "avg_tokens_per_s": 24.01,
+      "count": 20,
+      "p95_latency_ms": 752.96
+    }
+  },
+  "title": "Live RTX 3090 vLLM Prefix Benchmark"
+}

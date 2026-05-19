@@ -1,0 +1,137 @@
+{
+  "adapter_path": "models/policy-qwen3-4b-lora-smoke",
+  "after": {
+    "accuracy": 0.5,
+    "count": 20,
+    "examples": [
+      {
+        "expected": "max-token-prediction",
+        "ok": false,
+        "predicted": "prompt-compaction"
+      },
+      {
+        "expected": "naive",
+        "ok": false,
+        "predicted": "prefix-aware-routing"
+      },
+      {
+        "expected": "prefix-aware-routing",
+        "ok": true,
+        "predicted": "prefix-aware-routing"
+      },
+      {
+        "expected": "prefix-aware-routing",
+        "ok": true,
+        "predicted": "prefix-aware-routing"
+      },
+      {
+        "expected": "prefix-aware-routing",
+        "ok": true,
+        "predicted": "prefix-aware-routing"
+      },
+      {
+        "expected": "prefix-aware-routing",
+        "ok": true,
+        "predicted": "prefix-aware-routing"
+      },
+      {
+        "expected": "prefix-aware-routing",
+        "ok": true,
+        "predicted": "prefix-aware-routing"
+      },
+      {
+        "expected": "prompt-compaction",
+        "ok": false,
+        "predicted": "prefix-aware-routing"
+      }
+    ],
+    "per_label": {
+      "max-token-prediction": {
+        "correct": 0,
+        "total": 3
+      },
+      "naive": {
+        "correct": 2,
+        "total": 4
+      },
+      "prefix-aware-routing": {
+        "correct": 8,
+        "total": 9
+      },
+      "prompt-compaction": {
+        "correct": 0,
+        "total": 4
+      }
+    }
+  },
+  "avg_train_loss": 5.4208,
+  "base_model": "Qwen/Qwen3-4B",
+  "before": {
+    "accuracy": 0.4,
+    "count": 20,
+    "examples": [
+      {
+        "expected": "max-token-prediction",
+        "ok": false,
+        "predicted": "prompt-compaction"
+      },
+      {
+        "expected": "naive",
+        "ok": false,
+        "predicted": "prefix-aware-routing"
+      },
+      {
+        "expected": "prefix-aware-routing",
+        "ok": false,
+        "predicted": "prompt-compaction"
+      },
+      {
+        "expected": "prefix-aware-routing",
+        "ok": true,
+        "predicted": "prefix-aware-routing"
+      },
+      {
+        "expected": "prefix-aware-routing",
+        "ok": true,
+        "predicted": "prefix-aware-routing"
+      },
+      {
+        "expected": "prefix-aware-routing",
+        "ok": true,
+        "predicted": "prefix-aware-routing"
+      },
+      {
+        "expected": "prefix-aware-routing",
+        "ok": false,
+        "predicted": "max-token-prediction"
+      },
+      {
+        "expected": "prompt-compaction",
+        "ok": false,
+        "predicted": "prefix-aware-routing"
+      }
+    ],
+    "per_label": {
+      "max-token-prediction": {
+        "correct": 0,
+        "total": 3
+      },
+      "naive": {
+        "correct": 1,
+        "total": 4
+      },
+      "prefix-aware-routing": {
+        "correct": 6,
+        "total": 9
+      },
+      "prompt-compaction": {
+        "correct": 1,
+        "total": 4
+      }
+    }
+  },
+  "eval_rows": 114,
+  "max_steps": 20,
+  "raw_personal_data_used": false,
+  "train_rows": 646
+}

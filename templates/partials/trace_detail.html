@@ -1,0 +1,42 @@
+{% if detail %}
+  <div class="detail-head">
+    <div>
+      <div class="trace-id">{{ detail.trace.trace_id }} / {{ detail.trace.workload }}</div>
+      <h3>{{ detail.trace.app_name }}</h3>
+      <div style="color: var(--text-2); font-size: 13px; line-height: 1.5; margin-top: 6px; max-width: 60ch;">
+        {{ detail.trace.requested_change }}
+      </div>
+      <div class="meta" style="margin-top: 14px;">
+        <span><span style="color: var(--text-3);">class</span> {{ detail.trace.trace_class }}</span>
+        <span><span style="color: var(--text-3);">prompt</span> {{ detail.trace.prompt_tokens_est|num }} tk</span>
+        <span><span style="color: var(--text-3);">completion</span> {{ detail.trace.completion_tokens|num }} tk</span>
+        <span><span style="color: var(--text-3);">tools</span> {{ detail.trace.tool_call_count }}</span>
+        <span><span style="color: var(--text-3);">messages</span> {{ detail.trace.message_count }}</span>
+        <span><span style="color: var(--text-3);">success</span> {% if detail.trace.success %}<span style="color: var(--phos);">yes</span>{% else %}<span style="color: var(--rose);">no</span>{% endif %}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-policies">
+    {% set best = (detail.policies | first).policy %}
+    {% set max_l = (detail.policies | map(attribute='latency_ms') | max) %}
+    {% for row in detail.policies %}
+      <div class="policy-row {% if row.policy == best %}is-best{% endif %}">
+        <span class="name">{{ row.policy }}</span>
+        <div class="track">
+          <div class="track-fill" style="width: {{ (row.latency_ms / max_l * 100) if max_l else 0 }}%"></div>
+        </div>
+        <span class="ms">{{ row.latency_ms|num }} ms</span>
+        <span class="ttft">ttft {{ row.ttft_ms|num }}</span>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="callout" style="margin-top: 18px;">
+    <strong style="color: var(--phos);">{{ best }}</strong> wins this trace.
+    {% set best_row = detail.policies | selectattr('policy', 'equalto', best) | first %}
+    {{ best_row.notes }}.
+  </div>
+{% else %}
+  <div class="empty">Trace not found.</div>
+{% endif %}

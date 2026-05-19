@@ -1,0 +1,30 @@
+<section class="section section-hero">
+  <div class="section-inner" style="padding-top: 0;">
+    <p class="eyebrow">Section 06 / Paper</p>
+    <h1 class="display" style="margin-top: 18px;">The argument, <em class="italic">separated from the dashboard</em>.</h1>
+    <p class="lede" style="margin-top: 28px;">
+      For people who want the thesis, method, results, limitations, and privacy stance without clicking through every chart.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <nav class="paper-tabs" aria-label="Paper sections">
+      {% for key, title in sections %}
+        <button
+          class="paper-tab {% if key == section_key %}is-active{% endif %}"
+          type="button"
+          hx-get="/partials/paper-section?section={{ key }}"
+          hx-target="#paper-section"
+          hx-swap="innerHTML"
+          onclick="document.querySelectorAll('.paper-tab').forEach(t => t.classList.remove('is-active')); this.classList.add('is-active');"
+        ><span class="paper-tab-num">{{ '%02d' | format(loop.index) }}</span>{{ title }}</button>
+      {% endfor %}
+    </nav>
+
+    <div id="paper-section">
+      {% include "partials/paper_section.html" %}
+    </div>
+  </div>
+</section>
